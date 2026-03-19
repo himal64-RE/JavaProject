@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<!-- FIX 2: Controller reference was "controller.LoginController" (missing full package).
+     Must be the fully qualified class name. -->
+<VBox spacing="15" alignment="CENTER"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.example.pms.controller.LoginController">
+
+    <padding>
+        <Insets top="30" bottom="30" left="40" right="40"/>
+    </padding>
+
+    <Label text="Password Manager" style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+
+    <!-- FIX 3: Added fx:id bindings so the controller's @FXML fields can receive them -->
+    <TextField fx:id="usernameField" promptText="Username"/>
+    <PasswordField fx:id="passwordField" promptText="Password"/>
+
+    <HBox spacing="10" alignment="CENTER">
+        <!-- FIX 3: Added onAction so button clicks trigger the controller methods -->
+        <Button text="Login"    onAction="#handleLogin"    prefWidth="100"/>
+        <Button text="Register" onAction="#handleRegister" prefWidth="100"/>
+    </HBox>
+
+    <!-- Status label to show login/register feedback -->
+    <Label fx:id="statusLabel" style="-fx-text-fill: red;"/>
+
+</VBox>

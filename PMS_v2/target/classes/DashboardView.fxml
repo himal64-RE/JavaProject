@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox spacing="10"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.example.pms.controller.CredentialController">
+
+    <padding>
+        <Insets top="15" bottom="15" left="20" right="20"/>
+    </padding>
+
+    <Label fx:id="welcomeLabel" text="Welcome!" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+
+    <TitledPane text="Add New Credential" collapsible="false">
+        <VBox spacing="8">
+            <padding><Insets top="10" bottom="10" left="10" right="10"/></padding>
+            <TextField     fx:id="websiteField"      promptText="Website (e.g. gmail.com)"/>
+            <TextField     fx:id="accountField"      promptText="Account Username"/>
+            <PasswordField fx:id="credPasswordField" promptText="Password"/>
+            <TextField     fx:id="notesField"        promptText="Notes (optional)"/>
+            <Button text="Save Credential" onAction="#handleAddCredential"/>
+            <Label fx:id="statusLabel" style="-fx-text-fill: green;"/>
+        </VBox>
+    </TitledPane>
+
+    <Label text="Saved Credentials:" style="-fx-font-weight: bold;"/>
+    <TableView fx:id="credentialTable" prefHeight="200">
+        <columns>
+            <TableColumn fx:id="websiteCol"  text="Website"          prefWidth="150"/>
+            <TableColumn fx:id="accountCol"  text="Account Username" prefWidth="150"/>
+            <TableColumn fx:id="passwordCol" text="Password"         prefWidth="130"/>
+            <TableColumn fx:id="notesCol"    text="Notes"            prefWidth="150"/>
+        </columns>
+    </TableView>
+
+    <Button text="Logout" onAction="#handleLogout" style="-fx-text-fill: red;"/>
+</VBox>
