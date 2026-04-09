@@ -1,0 +1,10 @@
+# IntelliJ IDEA
+.idea/
+*.iml
+
+# Build folders
+target/
+out/
+
+# Compiled Java
+*.class
