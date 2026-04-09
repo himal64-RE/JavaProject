@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox spacing="16"
+      styleClass="dashboard-root"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.example.pms.controller.CredentialController">
+
+    <padding>
+        <Insets top="20" bottom="20" left="24" right="24"/>
+    </padding>
+
+    <!-- Header bar -->
+    <HBox styleClass="dashboard-header" alignment="CENTER_LEFT" spacing="14">
+        <Label fx:id="welcomeLabel" text="Welcome!" styleClass="dashboard-welcome"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="Logout" onAction="#handleLogout" styleClass="btn-danger"/>
+    </HBox>
+
+    <!-- Add credential form -->
+    <VBox styleClass="panel-card" spacing="0" VBox.vgrow="NEVER">
+        <TitledPane text="Add new credential" collapsible="true" expanded="true">
+            <GridPane hgap="12" vgap="12">
+                <padding><Insets top="4" bottom="4" left="4" right="4"/></padding>
+
+                <Label text="Website"          styleClass="form-label" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                <TextField fx:id="websiteField" promptText="e.g. gmail.com"
+                           prefWidth="260" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+                <Label text="Account username" styleClass="form-label" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                <TextField fx:id="accountField" promptText="e.g. john@gmail.com"
+                           GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+                <Label text="Password"          styleClass="form-label" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                <PasswordField fx:id="credPasswordField" promptText="Password (min 4 characters)"
+                               GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+
+                <Label text="Notes (optional)"  styleClass="form-label" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+                <TextField fx:id="notesField"   promptText="Extra notes (max 500 characters)"
+                           GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+
+                <Button text="Save credential" onAction="#handleAddCredential" styleClass="btn-primary"
+                        GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+
+                <Label fx:id="statusLabel" wrapText="true" prefWidth="280" styleClass="status-label"
+                       GridPane.columnIndex="1" GridPane.rowIndex="5"/>
+            </GridPane>
+        </TitledPane>
+    </VBox>
+
+    <!-- Search bar -->
+    <HBox alignment="CENTER_LEFT" spacing="10">
+        <Label text="Saved credentials" styleClass="dashboard-section-title"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <TextField fx:id="searchField" promptText="🔍  Search by website, account or notes..."
+                   prefWidth="300" styleClass="search-field"/>
+    </HBox>
+
+    <!-- Credentials table -->
+    <TableView fx:id="credentialTable" VBox.vgrow="ALWAYS" prefHeight="260">
+        <placeholder>
+            <Label text="No credentials saved yet." styleClass="table-placeholder"/>
+        </placeholder>
+        <columns>
+            <TableColumn fx:id="websiteCol"  text="Website"  prefWidth="140"/>
+            <TableColumn fx:id="accountCol"  text="Account"  prefWidth="160"/>
+            <TableColumn fx:id="passwordCol" text="Password" prefWidth="100"/>
+            <TableColumn fx:id="notesCol"    text="Notes"    prefWidth="130"/>
+            <TableColumn fx:id="actionsCol"  text="Actions"  prefWidth="220" sortable="false"/>
+        </columns>
+    </TableView>
+
+</VBox>

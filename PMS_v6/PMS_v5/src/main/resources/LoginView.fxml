@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<StackPane styleClass="login-root"
+           xmlns:fx="http://javafx.com/fxml"
+           fx:controller="com.example.pms.controller.LoginController">
+
+    <VBox styleClass="login-card" spacing="14" alignment="CENTER">
+        <padding>
+            <Insets top="4" bottom="4" left="4" right="4"/>
+        </padding>
+
+        <Label text="Password Manager" styleClass="login-title"/>
+        <Label text="Secure your credentials in one place." styleClass="login-subtitle"/>
+
+        <Separator prefWidth="300" maxWidth="300" styleClass="login-divider"/>
+
+        <TextField fx:id="usernameField" promptText="Username" prefWidth="300" maxWidth="300"/>
+        <PasswordField fx:id="passwordField" promptText="Password" prefWidth="300" maxWidth="300"/>
+
+        <Label text="Registration: min 8 characters, one uppercase, one number, one special character."
+               styleClass="login-hint" wrapText="true" prefWidth="300" maxWidth="300" textAlignment="CENTER"/>
+
+        <HBox spacing="12" alignment="CENTER">
+            <Button text="Login" onAction="#handleLogin" prefWidth="138" styleClass="btn-primary"/>
+            <Button text="Register" onAction="#handleRegister" prefWidth="138" styleClass="btn-secondary"/>
+        </HBox>
+
+        <Label fx:id="statusLabel" wrapText="true" prefWidth="300" maxWidth="300" alignment="CENTER"
+               styleClass="status-label"/>
+    </VBox>
+</StackPane>
